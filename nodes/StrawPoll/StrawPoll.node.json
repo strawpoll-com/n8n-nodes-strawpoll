@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-strawpoll.strawPoll",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://strawpoll.com/help/n8n" }],
+		"primaryDocumentation": [{ "url": "https://strawpoll.com/help/n8n" }]
+	}
+}

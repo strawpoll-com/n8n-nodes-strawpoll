@@ -1,0 +1,53 @@
+{
+	"name": "n8n-nodes-strawpoll",
+	"version": "0.1.0",
+	"description": "StrawPoll nodes for n8n: start workflows with poll responses, create and close polls, and read their results.",
+	"license": "MIT",
+	"homepage": "https://strawpoll.com/help/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"strawpoll",
+		"poll",
+		"survey",
+		"form"
+	],
+	"author": {
+		"name": "StrawPoll",
+		"email": "support@strawpoll.com",
+		"url": "https://strawpoll.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/StrawPollApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/StrawPoll/StrawPoll.node.js",
+			"dist/nodes/StrawPollTrigger/StrawPollTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
