@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-strawpoll",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "StrawPoll nodes for n8n: start workflows with poll responses, create and close polls, and read their results.",
 	"license": "MIT",
 	"homepage": "https://strawpoll.com/help/n8n",

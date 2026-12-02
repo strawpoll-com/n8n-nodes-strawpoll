@@ -1,4 +1,4 @@
-# n8n-nodes-strawpoll
+# Developing n8n-nodes-strawpoll
 
 StrawPoll nodes for [n8n](https://n8n.io), published to npm as a community node package. It
 is a separate Node project: install and build it from this folder, it is not part of the
@@ -92,6 +92,6 @@ Then:
 
 - For n8n Cloud, submit the package for verification in the
   [n8n Creator Portal](https://creators.n8n.io). n8n asks for no runtime dependencies and a
-  passing `npx @n8n/scan-community-package n8n-nodes-strawpoll`.
+  passing `npm_config_ignore_scripts=true npx -y -p @n8n/scan-community-package -p n8n-workflow scan-community-package n8n-nodes-strawpoll` (without those two additions the scanner fails on its own setup).
 - Rewrite the help article `src/lib/help/articles/n8n.md` (and its translations) around the
   node, keeping the Webhook node as the alternative.
