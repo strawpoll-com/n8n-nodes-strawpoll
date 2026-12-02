@@ -20,7 +20,7 @@ The StrawPoll node is usable as an AI agent tool. Both nodes are programmatic ra
 declarative: Get Results and Create reshape data, and the trigger checks signatures.
 
 People connect with an API key from Settings → API keys (credential **StrawPoll API**, sent
-as `X-API-Key`). The credential's API URL defaults to `https://api.strawpoll.com/v4`; point
+as `X-API-Key`). The credential's API URL defaults to `https://strawpoll.com/api/v4`; point
 it at `http://localhost:5173/api/v4` to try a local server.
 
 ## The trigger

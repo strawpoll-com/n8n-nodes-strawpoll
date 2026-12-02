@@ -14,7 +14,7 @@ import { NodeApiError } from 'n8n-workflow';
 
 type Context = IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions;
 
-const DEFAULT_BASE_URL = 'https://api.strawpoll.com/v4';
+const DEFAULT_BASE_URL = 'https://strawpoll.com/api/v4';
 
 /** Calls the StrawPoll API v4 as the connected account. `path` starts with a slash. */
 export async function strawPollApiRequest(

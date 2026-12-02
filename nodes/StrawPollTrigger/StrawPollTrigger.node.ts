@@ -25,7 +25,9 @@ export class StrawPollTrigger implements INodeType {
 		icon: { light: 'file:../../icons/strawpoll.svg', dark: 'file:../../icons/strawpoll.dark.svg' },
 		group: ['trigger'],
 		version: 1,
-		subtitle: '={{$parameter["events"].join(", ")}}',
+		// "Responses: created, updated" rather than the raw event names
+		subtitle:
+			'={{"Responses: " + $parameter["events"].map((event) => event.split(".")[1]).join(", ")}}',
 		description: 'Starts the workflow when someone votes in or answers one of your polls',
 		defaults: { name: 'StrawPoll Trigger' },
 		inputs: [],

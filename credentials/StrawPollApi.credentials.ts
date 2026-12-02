@@ -30,7 +30,7 @@ export class StrawPollApi implements ICredentialType {
 			displayName: 'API URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'https://api.strawpoll.com/v4',
+			default: 'https://strawpoll.com/api/v4',
 			description: 'Leave as it is, unless StrawPoll asked you to connect to another server',
 		},
 	];
