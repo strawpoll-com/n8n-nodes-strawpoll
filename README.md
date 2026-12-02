@@ -56,13 +56,42 @@ Node version n8n supports, 20 to 22).
 
 ## Publish
 
-1. Raise `version` in `package.json` and add a line to a changelog if there is one.
-2. `npm publish` from this folder with StrawPoll's npm account (`prepublishOnly` runs n8n's
-   prerelease checks). Self-hosted n8n can then install `n8n-nodes-strawpoll` under
-   Settings → Community nodes.
-3. For n8n Cloud, submit the package for verification in the
-   [n8n Creator Portal](https://creators.n8n.io). n8n asks that verified packages are
-   published from GitHub Actions with provenance, have no runtime dependencies and pass
-   `npx @n8n/scan-community-package n8n-nodes-strawpoll`.
-4. Once it is installable, rewrite the help article `src/lib/help/articles/n8n.md` (and its
-   translations) around the node, keeping the Webhook node as the alternative.
+The package is published from GitHub Actions (`.github/workflows/publish.yml`), because n8n
+only verifies community nodes published with npm provenance. The workflow runs in the public
+repository [strawpoll-com/n8n-nodes-strawpoll](https://github.com/strawpoll-com/n8n-nodes-strawpoll),
+which holds this folder as its root. `npm publish` from a laptop is blocked by
+`prepublishOnly` and would lack provenance anyway.
+
+Once:
+
+1. Create the empty public repository `strawpoll-com/n8n-nodes-strawpoll` on GitHub. Its name
+   must match `repository` in `package.json`, or npm refuses the provenance statement.
+2. On npmjs.com, create a granular access token with read and write access to packages and
+   save it in that repository as the Actions secret `NPM_TOKEN`.
+3. In this checkout: `git remote add n8n-github git@github.com:strawpoll-com/n8n-nodes-strawpoll.git`
+
+Each release, from the repository root:
+
+```bash
+# raise "version" in n8n/package.json and commit, then:
+git subtree split --prefix n8n -b n8n-release
+git push n8n-github n8n-release:main
+git tag v0.1.0 n8n-release   # the version from package.json
+git push n8n-github v0.1.0
+```
+
+The tag starts the workflow: it checks the tag against the version, runs the tests, lints,
+builds and publishes. Self-hosted n8n can then install `n8n-nodes-strawpoll` under
+Settings → Community nodes.
+
+After the first release, add a trusted publisher on npmjs.com (the package's settings →
+Trusted publishing: GitHub Actions, `strawpoll-com` / `n8n-nodes-strawpoll` / `publish.yml`)
+and delete the `NPM_TOKEN` secret; the workflow then signs in without a stored token.
+
+Then:
+
+- For n8n Cloud, submit the package for verification in the
+  [n8n Creator Portal](https://creators.n8n.io). n8n asks for no runtime dependencies and a
+  passing `npx @n8n/scan-community-package n8n-nodes-strawpoll`.
+- Rewrite the help article `src/lib/help/articles/n8n.md` (and its translations) around the
+  node, keeping the Webhook node as the alternative.

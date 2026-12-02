@@ -12,9 +12,16 @@
 		"form"
 	],
 	"author": {
-		"name": "StrawPoll",
+		"name": "Gregor Krambs Internet GmbH & Co. KG",
 		"email": "support@strawpoll.com",
 		"url": "https://strawpoll.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/strawpoll-com/n8n-nodes-strawpoll.git"
+	},
+	"bugs": {
+		"url": "https://github.com/strawpoll-com/n8n-nodes-strawpoll/issues"
 	},
 	"scripts": {
 		"build": "n8n-node build",
